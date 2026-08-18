@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telefonlar</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#" class="category-link active" data-category="all">
+        Barcha telefonlar
+    </a>
+
+    {% for category in categories %}
+    <a href="#" class="category-link" data-category="{{ category.name|lower }}">
+        {{ category.name }}
+    </a>
+    {% endfor %}
+</nav>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Telefon qidirish...">
+</div>
+
+<!-- PHONES CONTAINER -->
+<div class="phones-container">
+    {% for phone in phones %}
+    <div class="phone-card" data-category="{{ phone.category.name|lower }}">
+        <ul class="phone-info">
+            <li>
+                <b>Nomi:</b>
+                <!-- Xato tuzatildi: class="phone-name" qo'shildi -->
+                <a href="{% url 'detail' phone.id %}" class="phone-name">
+                    {{ phone.namephone }}
+                </a>
+            </li>
+
+            <li>
+                <b>Narxi:</b>
+                <span class="price">
+                    {{ phone.price }} $
+                </span>
+            </li>
+
+            <li>
+                <b>Kategoriya:</b>
+                <span class="category">
+                    {{ phone.category.name }}
+                </span>
+            </li>
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
